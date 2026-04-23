@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import type { ApiResponse } from "@/types";
+import { updateConfigSchema } from "@/lib/validations/config";
 
 export async function GET() {
   try {
@@ -46,7 +47,22 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { businessName, slug, simultaneousSlots, phone, address } = body;
+    const parsed = updateConfigSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json<ApiResponse<never>>(
+        {
+          success: false,
+          error: {
+            code: "VALIDATION_ERROR",
+            message: "Dados invalidos",
+          },
+        },
+        { status: 400 }
+      );
+    }
+
+    const { businessName, slug, simultaneousSlots, phone, address, logoUrl } = parsed.data;
 
     if (!businessName || !slug) {
       return NextResponse.json<ApiResponse<never>>(
@@ -89,6 +105,7 @@ export async function PUT(request: NextRequest) {
           simultaneousSlots: Number(simultaneousSlots) || 2,
           phone: phone || null,
           address: address || null,
+          logoUrl: logoUrl || null,
         },
       });
     } else {
@@ -99,6 +116,7 @@ export async function PUT(request: NextRequest) {
           simultaneousSlots: Number(simultaneousSlots) || 2,
           phone: phone || null,
           address: address || null,
+          logoUrl: logoUrl || null,
         },
       });
     }

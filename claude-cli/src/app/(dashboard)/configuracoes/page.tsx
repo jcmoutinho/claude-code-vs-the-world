@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useConfig, useUpdateConfig } from "@/hooks/use-config";
+import Image from "next/image";
 import {
   Card,
   CardContent,
@@ -14,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
-import { Save, Link, Loader2 } from "lucide-react";
+import { Save, Link, Loader2, Upload, ImagePlus, Trash2 } from "lucide-react";
 
 export default function SettingsPage() {
   const { data: config, isLoading } = useConfig();
@@ -25,6 +26,8 @@ export default function SettingsPage() {
   const [simultaneousSlots, setSimultaneousSlots] = useState("2");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
 
   useEffect(() => {
     if (config) {
@@ -33,6 +36,7 @@ export default function SettingsPage() {
       setSimultaneousSlots(String(config.simultaneousSlots));
       setPhone(config.phone || "");
       setAddress(config.address || "");
+      setLogoUrl(config.logoUrl || null);
     }
   }, [config]);
 
@@ -42,6 +46,32 @@ export default function SettingsPage() {
       .replace(/[^a-z0-9-]/g, "-")
       .replace(/-+/g, "-");
     setSlug(sanitized);
+  }
+
+  async function handleImageUpload(file: File) {
+    setIsUploadingImage(true);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error?.message || "Erro ao enviar imagem");
+      }
+
+      setLogoUrl(json.data.url);
+      toast.success("Imagem de abertura atualizada");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Erro ao enviar imagem");
+    } finally {
+      setIsUploadingImage(false);
+    }
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -59,6 +89,7 @@ export default function SettingsPage() {
         simultaneousSlots: Number(simultaneousSlots) || 2,
         phone: phone.trim() || null,
         address: address.trim() || null,
+        logoUrl,
       },
       {
         onSuccess: () => {
@@ -155,6 +186,75 @@ export default function SettingsPage() {
                 placeholder="Rua Exemplo, 123 - Centro"
               />
             </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ImagePlus className="h-4 w-4" />
+              Imagem da Tela de Abertura
+            </CardTitle>
+            <CardDescription>
+              Escolha a imagem exibida ao lado do formulario de login.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="overflow-hidden rounded-2xl border bg-muted/30">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src={logoUrl || "/login-hero.png"}
+                  alt="Preview da imagem da tela de abertura"
+                  fill
+                  className="object-cover"
+                  unoptimized={logoUrl?.startsWith("/uploads/")}
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={isUploadingImage}
+                onClick={() => document.getElementById("opening-image-input")?.click()}
+              >
+                {isUploadingImage ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <Upload className="mr-2 h-4 w-4" />
+                )}
+                {isUploadingImage ? "Enviando..." : "Enviar nova imagem"}
+              </Button>
+
+              <Button
+                type="button"
+                variant="ghost"
+                disabled={!logoUrl || isUploadingImage}
+                onClick={() => setLogoUrl(null)}
+              >
+                <Trash2 className="mr-2 h-4 w-4" />
+                Voltar para a imagem padrao
+              </Button>
+            </div>
+
+            <input
+              id="opening-image-input"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  void handleImageUpload(file);
+                }
+                e.currentTarget.value = "";
+              }}
+            />
+
+            <p className="text-xs text-muted-foreground">
+              Aceita JPG, PNG e WebP com ate 10 MB.
+            </p>
           </CardContent>
         </Card>
 

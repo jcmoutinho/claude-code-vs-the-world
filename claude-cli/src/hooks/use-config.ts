@@ -16,6 +16,12 @@ export interface UpdateConfigInput {
   simultaneousSlots: number;
   phone?: string | null;
   address?: string | null;
+  logoUrl?: string | null;
+}
+
+export interface PublicBranding {
+  businessName: string;
+  logoUrl: string | null;
 }
 
 interface ApiError {
@@ -60,6 +66,24 @@ export function useUpdateConfig() {
     mutationFn: updateConfig,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["config"] });
+      queryClient.invalidateQueries({ queryKey: ["public-branding"] });
     },
+  });
+}
+
+async function fetchPublicBranding(): Promise<PublicBranding> {
+  const res = await fetch("/api/configuracoes/publica");
+  const json = await res.json();
+  if (!res.ok) {
+    const err = json as ApiError;
+    throw new Error(err.error?.message || "Erro ao buscar imagem de abertura");
+  }
+  return json.data as PublicBranding;
+}
+
+export function usePublicBranding() {
+  return useQuery({
+    queryKey: ["public-branding"],
+    queryFn: fetchPublicBranding,
   });
 }

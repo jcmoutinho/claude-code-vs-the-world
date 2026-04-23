@@ -6,6 +6,10 @@ export const updateConfigSchema = z.object({
   simultaneousSlots: z.coerce.number().min(1, "Mínimo 1 box").max(20).optional(),
   phone: z.string().optional().or(z.literal("")),
   address: z.string().optional().or(z.literal("")),
+  logoUrl: z.string().refine(
+    (value) => value.startsWith("/") || /^https?:\/\//.test(value),
+    "URL da imagem invalida"
+  ).optional().or(z.literal("")).or(z.null()),
 });
 
 export type UpdateConfigInput = z.infer<typeof updateConfigSchema>;

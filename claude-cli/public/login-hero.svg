@@ -1,0 +1,35 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="40" fill="url(#bg)"/>
+  <circle cx="1030" cy="170" r="120" fill="#B9F3FF" fill-opacity="0.35"/>
+  <circle cx="180" cy="720" r="160" fill="#9AE6FF" fill-opacity="0.22"/>
+  <circle cx="905" cy="695" r="210" fill="#0F5E73" fill-opacity="0.28"/>
+  <path d="M180 620C180 575.817 215.817 540 260 540H788C822.635 540 853.211 562.297 863.751 595.29L901 712H242C207.817 712 180 684.183 180 650V620Z" fill="#082F49"/>
+  <path d="M312 541L402 402C418.648 376.292 447.16 360.75 477.79 360.75H675.104C705.676 360.75 734.149 376.236 750.814 401.864L841 541H312Z" fill="#0E7490"/>
+  <rect x="252" y="575" width="590" height="108" rx="22" fill="#D9F7FF"/>
+  <rect x="302" y="603" width="214" height="52" rx="14" fill="#EAFDFF"/>
+  <rect x="545" y="603" width="250" height="52" rx="14" fill="#EAFDFF"/>
+  <circle cx="348" cy="720" r="62" fill="#111827"/>
+  <circle cx="348" cy="720" r="28" fill="#94A3B8"/>
+  <circle cx="752" cy="720" r="62" fill="#111827"/>
+  <circle cx="752" cy="720" r="28" fill="#94A3B8"/>
+  <path d="M926 261C938.703 230.505 970.536 208.875 1005.4 208.875H1030.6C1065.46 208.875 1097.3 230.505 1110 261L1134 318H902L926 261Z" fill="#F8FAFC" fill-opacity="0.82"/>
+  <rect x="914" y="318" width="208" height="28" rx="14" fill="#E0F2FE"/>
+  <path d="M962 346V474" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"/>
+  <path d="M1038 346V474" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"/>
+  <path d="M954 470C954 489.882 937.882 506 918 506C898.118 506 882 489.882 882 470C882 450.118 918 399 918 399C918 399 954 450.118 954 470Z" fill="#67E8F9" fill-opacity="0.95"/>
+  <path d="M1030 470C1030 489.882 1013.88 506 994 506C974.118 506 958 489.882 958 470C958 450.118 994 399 994 399C994 399 1030 450.118 1030 470Z" fill="#67E8F9" fill-opacity="0.95"/>
+  <path d="M1106 470C1106 489.882 1089.88 506 1070 506C1050.12 506 1034 489.882 1034 470C1034 450.118 1070 399 1070 399C1070 399 1106 450.118 1106 470Z" fill="#67E8F9" fill-opacity="0.95"/>
+  <path d="M220 192C220 172.118 236.118 156 256 156C275.882 156 292 172.118 292 192C292 211.882 256 263 256 263C256 263 220 211.882 220 192Z" fill="#A5F3FC"/>
+  <path d="M318 121C318 101.118 334.118 85 354 85C373.882 85 390 101.118 390 121C390 140.882 354 192 354 192C354 192 318 140.882 318 121Z" fill="#67E8F9"/>
+  <path d="M406 213C406 193.118 422.118 177 442 177C461.882 177 478 193.118 478 213C478 232.882 442 284 442 284C442 284 406 232.882 406 213Z" fill="#CFFAFE"/>
+  <rect x="116" y="90" width="400" height="110" rx="24" fill="#0F172A" fill-opacity="0.52"/>
+  <text x="156" y="142" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="36" font-weight="700">AquaWash</text>
+  <text x="156" y="182" fill="#BAE6FD" font-family="Arial, sans-serif" font-size="24">Fluxo limpo do login ao atendimento</text>
+  <defs>
+    <linearGradient id="bg" x1="90" y1="50" x2="1080" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="0.45" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+</svg>
