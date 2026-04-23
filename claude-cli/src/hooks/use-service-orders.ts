@@ -87,9 +87,9 @@ export function useDeleteServiceOrder() {
 // Service types (for the order form)
 export function useServiceTypes() {
   return useQuery({
-    queryKey: ["service-types"],
+    queryKey: ["service-types", "active"],
     queryFn: () =>
-      fetchJson<{ success: true; data: ServiceType[] }>("/api/service-types"),
+      fetchJson<{ success: true; data: ServiceType[] }>("/api/service-types?isActive=true"),
     select: (res) => res.data,
   });
 }

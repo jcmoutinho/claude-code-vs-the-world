@@ -14,6 +14,7 @@ import {
   BarChart3,
   Settings,
   ListOrdered,
+  Sparkles,
 } from "lucide-react";
 import {
   Sidebar,
@@ -38,6 +39,7 @@ const mainNav = [
 ];
 
 const managerNav = [
+  { title: "Catálogo de Serviços", href: "/tipos-servico", icon: Sparkles },
   { title: "Funcionários", href: "/funcionarios", icon: UserCog },
   { title: "Contratos", href: "/contratos", icon: FileSignature },
   { title: "Relatórios", href: "/relatorios", icon: BarChart3 },
